@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cubiqq
+      POSTGRES_PASSWORD: cubiqq
+      POSTGRES_DB: cubiqq
+    ports:
+      - "5432:5432"
+    volumes:
+      - cubiqq-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cubiqq"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cubiqq-postgres-data:

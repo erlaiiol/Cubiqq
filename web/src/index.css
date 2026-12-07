@@ -1,0 +1,221 @@
+/* UX dense façon tableur (voir docs/phase/phase-35-app-web-fondations.md) — priorité à la
+   densité d'information sur le confort visuel, cohérent avec l'usage manager au
+   clavier/souris (à l'opposé de l'app mobile terrain, voir development-rules.md). */
+
+:root {
+  --text: #1f2328;
+  --text-muted: #57606a;
+  --bg: #ffffff;
+  --bg-entete: #f6f8fa;
+  --border: #d0d7de;
+  --accent: #0969da;
+  --erreur: #cf222e;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  font: 14px/1.4 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--bg-entete);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: 100%;
+}
+
+.message-erreur {
+  color: var(--erreur);
+}
+
+.page-connexion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+}
+
+.page-connexion form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 320px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.page-connexion__sous-titre {
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.page-connexion__separateur {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.app-layout__entete {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-entete);
+}
+
+.app-layout__onglets {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.onglet {
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.onglet--actif {
+  background: var(--accent);
+  color: white;
+}
+
+.app-layout__compte {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.app-layout__contenu {
+  padding: 16px;
+  overflow: auto;
+}
+
+.page-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.page-barre > div {
+  display: flex;
+  gap: 4px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: var(--bg-entete);
+}
+
+td button + button {
+  margin-left: 4px;
+}
+
+.editeur-capacites {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.editeur-capacites__ligne {
+  display: flex;
+  gap: 4px;
+}
+
+.editeur-capacites__ligne input {
+  width: 70px;
+}
+
+.liste-avertissements {
+  color: var(--erreur);
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.panneau-details {
+  white-space: normal;
+  padding: 8px 4px;
+  background: var(--bg-entete);
+}
+
+.panneau-details__section {
+  margin-bottom: 12px;
+}
+
+.panneau-details__section h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.panneau-details__section ul {
+  margin: 0;
+  padding-left: 20px;
+}

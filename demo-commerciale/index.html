@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cubiqq — démo commerciale</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="entete">
+      <div class="entete-titre">
+        <strong>Cubiqq</strong>
+        <span>démo commerciale — stack réelle</span>
+      </div>
+      <div class="entete-progression">
+        <span id="progression-texte">Étape 1/9</span>
+        <div class="barre-progression"><div id="barre-progression-remplie"></div></div>
+      </div>
+      <button id="bouton-reset" type="button" class="bouton bouton-danger" title="Vide et re-remplit la base de démo">
+        ↺ Recommencer
+      </button>
+    </header>
+
+    <main class="disposition">
+      <section class="panneau-narration">
+        <div class="etiquette-app" id="etiquette-app-active"></div>
+        <h1 id="etape-titre"></h1>
+        <p id="etape-description"></p>
+        <div id="etape-action" class="etape-action"></div>
+        <p id="etape-differenciation" class="differenciation"></p>
+
+        <nav class="nav-etapes">
+          <button id="bouton-precedent" type="button" class="bouton">← Précédent</button>
+          <button id="bouton-suivant" type="button" class="bouton bouton-primaire">Suivant →</button>
+        </nav>
+        <p class="astuce">Flèches ← → du clavier pour naviguer.</p>
+
+        <ol class="liste-etapes" id="liste-etapes"></ol>
+
+        <section class="panneau-etat">
+          <div class="panneau-etat-entete">
+            <h2>Preuve que c'est réel — stock produits (API démo)</h2>
+            <button id="bouton-rafraichir-etat" type="button" class="bouton bouton-petit">Rafraîchir</button>
+          </div>
+          <p id="etat-erreur" class="etat-erreur" hidden></p>
+          <table class="table-etat">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Stock</th>
+                <th>Δ depuis dernier relevé</th>
+              </tr>
+            </thead>
+            <tbody id="etat-corps"></tbody>
+          </table>
+          <p class="etat-horodatage" id="etat-horodatage"></p>
+          <p class="astuce">
+            Vérifiable en parallèle par <code>curl -H "Authorization: Bearer &lt;jeton&gt;" http://localhost:PORT/produits</code>.
+          </p>
+        </section>
+      </section>
+
+      <section class="panneau-apps">
+        <div class="cadre-app" id="cadre-web-manager">
+          <div class="cadre-app-titre">Web manager <span class="cadre-app-sous-titre">(RESPONSABLE_LOGISTIQUE)</span></div>
+          <iframe id="iframe-web-manager" title="Web manager Cubiqq" allow="camera"></iframe>
+        </div>
+        <div class="cadre-app" id="cadre-mobile">
+          <div class="cadre-app-titre">App mobile (cible web) <span class="cadre-app-sous-titre">(EMPLOYE)</span></div>
+          <div id="mobile-en-attente" class="mobile-en-attente">
+            En attente de la création du compte employé (étape 3) —
+            l'app se connectera automatiquement une fois le compte créé.
+          </div>
+          <iframe id="iframe-mobile" title="App mobile Cubiqq" allow="camera" hidden></iframe>
+        </div>
+      </section>
+    </main>
+
+    <div id="voile-reset" class="voile" hidden>
+      <div class="voile-contenu">
+        <p id="voile-reset-message">Réinitialisation de la base de démo en cours…</p>
+      </div>
+    </div>
+
+    <script src="vendor-qrcode.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
